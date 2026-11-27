@@ -701,7 +701,21 @@ body[data-accent="mint"]{--accent:#73d8c8;--accent-ink:#06201d}body[data-accent=
 
   async function boot() {
     if (!tg || !state.initData) {
-      showGate('Открой приложение через кнопку меню Telegram-бота. Вход подтверждается подписью Telegram.');
+      // Browser preview: show the real interface instead of the Telegram-only gate.
+      // Live listings, account data and claim history still require a signed Telegram session.
+      bindEvents();
+      $('authGate').classList.add('hidden');
+      $('app').classList.remove('hidden');
+      $('liveText').textContent = 'ПРЕДПРОСМОТР';
+      $('serviceStatus').textContent = 'Ожидает Telegram';
+      $('feedEmpty').classList.remove('hidden');
+      $('feedList').classList.add('hidden');
+      $('feedEmpty').querySelector('h2').textContent = 'Интерфейс загружен';
+      $('feedEmpty').querySelector('p').textContent = 'Это предпросмотр. Чтобы загружать реальные лоты, видеть профиль и сохранять историю, открой приложение через кнопку меню Telegram-бота.';
+      $('historyEmpty').classList.remove('hidden');
+      $('historyEmpty').querySelector('p').textContent = 'История появится после входа через Telegram и отметки лотов кнопкой «Забрал».';
+      $('profileName').textContent = 'Предпросмотр';
+      $('profileUsername').textContent = 'Открой через Telegram для авторизации';
       return;
     }
     try {
